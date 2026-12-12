@@ -14,8 +14,6 @@ export interface CoupleAvatarRig {
   eyeR: THREE.Mesh;
   eyeClosedL: THREE.Mesh;
   eyeClosedR: THREE.Mesh;
-  cheekBlushL?: THREE.Mesh;
-  cheekBlushR?: THREE.Mesh;
   hairBackPivot?: THREE.Group;
   hairSideLPivot?: THREE.Group;
   hairSideRPivot?: THREE.Group;
@@ -58,10 +56,6 @@ export interface CoupleAvatarRig {
     kneelAmount: number;
     hugAmount: number;
     kissAmount: number;
-    slowDanceAmount: number;
-    foreheadKissAmount: number;
-    heartHandsAmount: number;
-    giveRoseAmount: number;
     carryAmount: number;
     sitAmount: number;
     chatAmount: number;
@@ -1048,22 +1042,6 @@ function createHumanCharacter(role: CharacterRole, isSoftwareGl: boolean): Coupl
 
   head.add(eyeL, eyeR, eyeClosedL, eyeClosedR);
 
-  const cheekBlushGeo = new THREE.SphereGeometry(0.026, 12, 8);
-  const cheekBlushMat = new THREE.MeshBasicMaterial({
-    color: '#f28da0',
-    transparent: true,
-    opacity: 0.68,
-    depthWrite: false,
-  });
-  disposables.push(cheekBlushGeo, cheekBlushMat);
-  const cheekBlushL = new THREE.Mesh(cheekBlushGeo, cheekBlushMat);
-  cheekBlushL.position.set(eyePosX * 1.42, eyePosY - 0.045, eyePosZ * 0.98);
-  cheekBlushL.scale.set(1.45, 0.72, 0.34);
-  cheekBlushL.visible = false;
-  const cheekBlushR = cheekBlushL.clone();
-  cheekBlushR.position.x = -cheekBlushL.position.x;
-  head.add(cheekBlushL, cheekBlushR);
-
   // 6. Full Sculpted Hair (Covers crown, sides & back cleanly with ZERO bald spots and ZERO face overlap)
   let hairBackPivot: THREE.Group | undefined;
   let hairSideLPivot: THREE.Group | undefined;
@@ -1408,8 +1386,6 @@ function createHumanCharacter(role: CharacterRole, isSoftwareGl: boolean): Coupl
     eyeR,
     eyeClosedL,
     eyeClosedR,
-    cheekBlushL,
-    cheekBlushR,
     hairBackPivot,
     hairSideLPivot,
     hairSideRPivot,
@@ -1452,10 +1428,6 @@ function createHumanCharacter(role: CharacterRole, isSoftwareGl: boolean): Coupl
       kneelAmount: 0,
       hugAmount: 0,
       kissAmount: 0,
-      slowDanceAmount: 0,
-      foreheadKissAmount: 0,
-      heartHandsAmount: 0,
-      giveRoseAmount: 0,
       carryAmount: 0,
       sitAmount: 0,
       chatAmount: 0,
@@ -1516,12 +1488,7 @@ export function createCoupleAvatars(
 
     rig.group.position.set(rig.state.x, 0, rig.state.z);
 
-    let diff =
-      rig.state.yaw +
-      Math.sin(elapsed * 1.05 + (rig.role === 'iqbal' ? 0 : Math.PI)) *
-        0.045 *
-        rig.state.slowDanceAmount -
-      rig.group.rotation.y;
+    let diff = rig.state.yaw - rig.group.rotation.y;
     while (diff > Math.PI) diff -= Math.PI * 2;
     while (diff < -Math.PI) diff += Math.PI * 2;
     rig.group.rotation.y += diff * (1 - Math.exp(-11 * delta));
@@ -1529,10 +1496,6 @@ export function createCoupleAvatars(
     const targetKneel = rig.state.emote === 'propose' ? 1 : 0;
     const targetHug = rig.state.emote === 'hug' || rig.state.emote === 'celebrate' ? 1 : 0;
     const targetKiss = rig.state.emote === 'kiss' ? 1 : 0;
-    const targetSlowDance = rig.state.emote === 'slow_dance' ? 1 : 0;
-    const targetForeheadKiss = rig.state.emote === 'forehead_kiss' ? 1 : 0;
-    const targetHeartHands = rig.state.emote === 'heart_hands' ? 1 : 0;
-    const targetGiveRose = rig.state.emote === 'give_rose' ? 1 : 0;
     const targetCarry = rig.state.emote === 'carry' ? 1 : 0;
     const targetChat = rig.state.emote === 'chat' ? 1 : 0;
     const targetTea = rig.state.emote === 'tea' ? 1 : 0;
@@ -1545,10 +1508,6 @@ export function createCoupleAvatars(
     rig.state.kneelAmount = THREE.MathUtils.damp(rig.state.kneelAmount, targetKneel, 7.5, delta);
     rig.state.hugAmount = THREE.MathUtils.damp(rig.state.hugAmount, targetHug, 7.5, delta);
     rig.state.kissAmount = THREE.MathUtils.damp(rig.state.kissAmount, targetKiss, 7.5, delta);
-    rig.state.slowDanceAmount = THREE.MathUtils.damp(rig.state.slowDanceAmount, targetSlowDance, 7.5, delta);
-    rig.state.foreheadKissAmount = THREE.MathUtils.damp(rig.state.foreheadKissAmount, targetForeheadKiss, 7.5, delta);
-    rig.state.heartHandsAmount = THREE.MathUtils.damp(rig.state.heartHandsAmount, targetHeartHands, 7.5, delta);
-    rig.state.giveRoseAmount = THREE.MathUtils.damp(rig.state.giveRoseAmount, targetGiveRose, 7.5, delta);
     rig.state.carryAmount = THREE.MathUtils.damp(rig.state.carryAmount, targetCarry, 7.5, delta);
     rig.state.sitAmount = THREE.MathUtils.damp(rig.state.sitAmount, targetSit, 7.5, delta);
     rig.state.chatAmount = THREE.MathUtils.damp(rig.state.chatAmount, targetChat, 7.5, delta);
@@ -1558,10 +1517,6 @@ export function createCoupleAvatars(
     const k = rig.state.kneelAmount;
     const h = rig.state.hugAmount;
     const kiss = rig.state.kissAmount;
-    const dance = rig.state.slowDanceAmount;
-    const foreheadKiss = rig.state.foreheadKissAmount;
-    const heartHands = rig.state.heartHandsAmount;
-    const giveRose = rig.state.giveRoseAmount;
     const c = rig.state.carryAmount;
     const sit = rig.state.sitAmount;
     const chat = rig.state.chatAmount;
@@ -1573,15 +1528,7 @@ export function createCoupleAvatars(
     if (rig.state.blinkTimer <= -0.14) {
       rig.state.blinkTimer = 2.8 + Math.random() * 2.4;
     }
-    const eyesClosedForEmbrace = h > 0.48 || kiss > 0.45 || (!isIqbal && foreheadKiss > 0.4);
-    if (rig.cheekBlushL && rig.cheekBlushR) {
-      const blushVisible = !isIqbal && foreheadKiss > 0.3;
-      rig.cheekBlushL.visible = blushVisible;
-      rig.cheekBlushR.visible = blushVisible;
-      const blushOpacity = THREE.MathUtils.clamp(foreheadKiss * 0.72, 0, 0.68);
-      (rig.cheekBlushL.material as THREE.MeshBasicMaterial).opacity = blushOpacity;
-      (rig.cheekBlushR.material as THREE.MeshBasicMaterial).opacity = blushOpacity;
-    }
+    const eyesClosedForEmbrace = h > 0.48 || kiss > 0.45;
     if (eyesClosedForEmbrace) {
       rig.eyeL.visible = false;
       rig.eyeR.visible = false;
@@ -1618,10 +1565,7 @@ export function createCoupleAvatars(
     const breatheSin = Math.sin(breathePhase);
 
     const togetherLean =
-      k < 0.1 && c < 0.1 && h < 0.1 && kiss < 0.1 && dance < 0.1 &&
-      foreheadKiss < 0.1 && heartHands < 0.1 && giveRose < 0.1 && sit < 0.1
-        ? rig.state.walkTogetherLean
-        : 0;
+      k < 0.1 && c < 0.1 && h < 0.1 && kiss < 0.1 && sit < 0.1 ? rig.state.walkTogetherLean : 0;
 
     const walkHipL = -sinP * 0.44 * walkAmp;
     const walkHipR = sinP * 0.44 * walkAmp;
@@ -1871,85 +1815,6 @@ export function createCoupleAvatars(
         tShRY = THREE.MathUtils.lerp(tShRY, 0.32, kiss);
         tElRX = THREE.MathUtils.lerp(tElRX, -1.32, kiss);
         tWrRX = THREE.MathUtils.lerp(tWrRX, 0.28, kiss);
-      }
-    }
-
-    if (dance > 0.01) {
-      const sway = Math.sin(elapsed * 1.7 + (isIqbal ? 0 : Math.PI)) * 0.08 * dance;
-      tSpineZ = THREE.MathUtils.lerp(tSpineZ, sway, dance);
-      tSpineY = THREE.MathUtils.lerp(tSpineY, Math.sin(elapsed * 1.1) * 0.04, dance);
-      tHeadZ = THREE.MathUtils.lerp(tHeadZ, -sway * 0.6, dance);
-      if (isIqbal) {
-        tShLX = THREE.MathUtils.lerp(tShLX, -0.76, dance);
-        tShLZ = THREE.MathUtils.lerp(tShLZ, -0.18, dance);
-        tShLY = THREE.MathUtils.lerp(tShLY, -0.28, dance);
-        tElLX = THREE.MathUtils.lerp(tElLX, -0.86, dance);
-        tShRX = THREE.MathUtils.lerp(tShRX, -0.48, dance);
-        tShRZ = THREE.MathUtils.lerp(tShRZ, 0.22, dance);
-        tShRY = THREE.MathUtils.lerp(tShRY, 0.2, dance);
-        tElRX = THREE.MathUtils.lerp(tElRX, -0.62, dance);
-      } else {
-        tShLX = THREE.MathUtils.lerp(tShLX, -0.52, dance);
-        tShLZ = THREE.MathUtils.lerp(tShLZ, -0.2, dance);
-        tShLY = THREE.MathUtils.lerp(tShLY, -0.16, dance);
-        tElLX = THREE.MathUtils.lerp(tElLX, -0.58, dance);
-        tShRX = THREE.MathUtils.lerp(tShRX, -0.72, dance);
-        tShRZ = THREE.MathUtils.lerp(tShRZ, 0.14, dance);
-        tShRY = THREE.MathUtils.lerp(tShRY, 0.22, dance);
-        tElRX = THREE.MathUtils.lerp(tElRX, -0.82, dance);
-      }
-    }
-
-    if (foreheadKiss > 0.01) {
-      if (isIqbal) {
-        tSpineX = THREE.MathUtils.lerp(tSpineX, 0.18, foreheadKiss);
-        tHeadX = THREE.MathUtils.lerp(tHeadX, 0.3, foreheadKiss);
-        tShLX = THREE.MathUtils.lerp(tShLX, -0.62, foreheadKiss);
-        tShLZ = THREE.MathUtils.lerp(tShLZ, -0.34, foreheadKiss);
-        tShRY = THREE.MathUtils.lerp(tShRY, 0.32, foreheadKiss);
-        tShRX = THREE.MathUtils.lerp(tShRX, -0.62, foreheadKiss);
-        tShRZ = THREE.MathUtils.lerp(tShRZ, 0.34, foreheadKiss);
-        tElLX = THREE.MathUtils.lerp(tElLX, -0.88, foreheadKiss);
-        tElRX = THREE.MathUtils.lerp(tElRX, -0.88, foreheadKiss);
-      } else {
-        tHeadX = THREE.MathUtils.lerp(tHeadX, -0.22, foreheadKiss);
-        tShLX = THREE.MathUtils.lerp(tShLX, -0.34, foreheadKiss);
-        tShRX = THREE.MathUtils.lerp(tShRX, -0.34, foreheadKiss);
-        tElLX = THREE.MathUtils.lerp(tElLX, -0.28, foreheadKiss);
-        tElRX = THREE.MathUtils.lerp(tElRX, -0.28, foreheadKiss);
-      }
-    }
-
-    if (heartHands > 0.01) {
-      const innerArmIsRight = isIqbal;
-      if (innerArmIsRight) {
-        tShRX = THREE.MathUtils.lerp(tShRX, -1.05, heartHands);
-        tShRZ = THREE.MathUtils.lerp(tShRZ, -0.48, heartHands);
-        tElRX = THREE.MathUtils.lerp(tElRX, -0.82, heartHands);
-        tWrRX = THREE.MathUtils.lerp(tWrRX, -0.24, heartHands);
-      } else {
-        tShLX = THREE.MathUtils.lerp(tShLX, -1.05, heartHands);
-        tShLZ = THREE.MathUtils.lerp(tShLZ, 0.48, heartHands);
-        tElLX = THREE.MathUtils.lerp(tElLX, -0.82, heartHands);
-        tWrLX = THREE.MathUtils.lerp(tWrLX, -0.24, heartHands);
-      }
-    }
-
-    if (giveRose > 0.01) {
-      if (isIqbal) {
-        tSpineX = THREE.MathUtils.lerp(tSpineX, 0.05, giveRose);
-        tShRX = THREE.MathUtils.lerp(tShRX, -0.92, giveRose);
-        tShRZ = THREE.MathUtils.lerp(tShRZ, -0.12, giveRose);
-        tShRY = THREE.MathUtils.lerp(tShRY, 0.1, giveRose);
-        tElRX = THREE.MathUtils.lerp(tElRX, -0.22, giveRose);
-        tWrRX = THREE.MathUtils.lerp(tWrRX, 0.08, giveRose);
-      } else {
-        tHeadZ = THREE.MathUtils.lerp(tHeadZ, 0.12, giveRose);
-        tShLX = THREE.MathUtils.lerp(tShLX, -0.56, giveRose);
-        tShLZ = THREE.MathUtils.lerp(tShLZ, 0.34, giveRose);
-        tShLY = THREE.MathUtils.lerp(tShLY, 0.18, giveRose);
-        tElLX = THREE.MathUtils.lerp(tElLX, -0.82, giveRose);
-        tWrLX = THREE.MathUtils.lerp(tWrLX, -0.2, giveRose);
       }
     }
 
@@ -2288,32 +2153,6 @@ export class RomanticParticleSystem {
         this.sprites[i].visible = true;
         spawned++;
       }
-    }
-  }
-
-  emitDanceBurst(x: number, y: number, z: number, count = 8): void {
-    let spawned = 0;
-    for (let i = 0; i < this.pool.length && spawned < count; i++) {
-      const particle = this.pool[i];
-      if (particle.active) continue;
-
-      const isPetal = spawned % 2 === 0;
-      particle.active = true;
-      particle.kind = isPetal ? 'petal' : 'confetti';
-      particle.x = x + (Math.random() - 0.5) * 1.2;
-      particle.y = y + Math.random() * 0.65;
-      particle.z = z + (Math.random() - 0.5) * 1.2;
-      particle.vx = (Math.random() - 0.5) * 0.32;
-      particle.vy = isPetal ? -(0.2 + Math.random() * 0.25) : 0.45 + Math.random() * 0.4;
-      particle.vz = (Math.random() - 0.5) * 0.32;
-      particle.life = 0;
-      particle.maxLife = 2.1 + Math.random() * 0.8;
-      particle.rot = Math.random() * Math.PI * 2;
-      particle.vRot = (Math.random() - 0.5) * 3.2;
-      this.sprites[i].material = isPetal ? this.petalMat : this.confettiMat;
-      this.sprites[i].scale.setScalar(isPetal ? 0.2 : 0.14);
-      this.sprites[i].visible = true;
-      spawned++;
     }
   }
 

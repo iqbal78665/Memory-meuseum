@@ -39,10 +39,6 @@ export interface MuseumTranslations {
     hug: string;
     kiss: string;
     propose: string;
-    slowDance: string;
-    foreheadKiss: string;
-    heartHands: string;
-    giveRose: string;
     romanticChat: string;
     teaTime: string;
     candlelightDinner: string;
@@ -158,10 +154,6 @@ export function getTranslations(
         hug: 'আলিঙ্গন ❤️',
         kiss: 'চুমু 💋',
         propose: 'প্রপোজ 💍',
-        slowDance: 'রোমান্টিক নাচ 💃',
-        foreheadKiss: 'কপালে চুমু 🥺',
-        heartHands: 'হৃদয়ের চিহ্ন 🫶',
-        giveRose: 'গোলাপ উপহার 🌹',
         romanticChat: 'রোমান্টিক আড্ডা 💬',
         teaTime: 'চা-এর আড্ডা ☕',
         candlelightDinner: 'ক্যান্ডেললাইট ডিনার 🕯️',
@@ -289,10 +281,6 @@ export function getTranslations(
       hug: 'Hug ❤️',
       kiss: 'Kiss 💋',
       propose: 'Propose 💍',
-      slowDance: 'Slow Dance 💃',
-      foreheadKiss: 'Forehead Kiss 🥺',
-      heartHands: 'Heart Hands 🫶',
-      giveRose: 'Give Rose 🌹',
       romanticChat: 'Romantic Chat 💬',
       teaTime: 'Tea Time ☕',
       candlelightDinner: 'Candlelight Dinner 🕯️',

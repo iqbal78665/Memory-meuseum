@@ -262,66 +262,6 @@ export function MuseumCanvas({
     const { iqbal, afrin, updateAvatarRig, updateToyLighting, dispose: disposeAvatars } =
       createCoupleAvatars(scene, isSoftwareGl);
     const particles = new RomanticParticleSystem(scene);
-    const sharedHeartShape = new THREE.Shape();
-    sharedHeartShape.moveTo(0, 0.1);
-    sharedHeartShape.bezierCurveTo(-0.02, 0.22, -0.2, 0.2, -0.2, 0.07);
-    sharedHeartShape.bezierCurveTo(-0.2, -0.04, -0.08, -0.13, 0, -0.2);
-    sharedHeartShape.bezierCurveTo(0.08, -0.13, 0.2, -0.04, 0.2, 0.07);
-    sharedHeartShape.bezierCurveTo(0.2, 0.2, 0.02, 0.22, 0, 0.1);
-    const sharedHeartGeometry = new THREE.ExtrudeGeometry(sharedHeartShape, {
-      depth: 0.07,
-      bevelEnabled: true,
-      bevelSegments: 3,
-      steps: 1,
-      bevelSize: 0.018,
-      bevelThickness: 0.018,
-      curveSegments: 12,
-    });
-    const sharedHeartMaterial = new THREE.MeshStandardMaterial({
-      color: '#ff7594',
-      emissive: '#ff315f',
-      emissiveIntensity: 1.8,
-      roughness: 0.28,
-      metalness: 0.12,
-    });
-    const sharedHeart = new THREE.Mesh(sharedHeartGeometry, sharedHeartMaterial);
-    sharedHeart.visible = false;
-    scene.add(sharedHeart);
-
-    const roseBouquet = new THREE.Group();
-    const bouquetStemMaterial = new THREE.MeshStandardMaterial({ color: '#477849', roughness: 0.72 });
-    const bouquetRoseMaterial = new THREE.MeshStandardMaterial({
-      color: '#c51f48',
-      emissive: '#5d071a',
-      emissiveIntensity: 0.35,
-      roughness: 0.48,
-    });
-    const bouquetWrapMaterial = new THREE.MeshStandardMaterial({
-      color: '#f3d9c9',
-      roughness: 0.68,
-      side: THREE.DoubleSide,
-    });
-    const bouquetWrap = new THREE.Mesh(
-      new THREE.ConeGeometry(0.16, 0.28, 8, 1, true),
-      bouquetWrapMaterial,
-    );
-    bouquetWrap.position.y = 0.13;
-    bouquetWrap.rotation.x = Math.PI;
-    roseBouquet.add(bouquetWrap);
-    const stemGeometry = new THREE.CylinderGeometry(0.009, 0.012, 0.34, 6);
-    const bloomGeometry = new THREE.SphereGeometry(0.075, 12, 10);
-    for (const [x, y, z] of [[-0.09, 0.3, 0], [0, 0.36, 0.02], [0.09, 0.3, 0]] as const) {
-      const stem = new THREE.Mesh(stemGeometry, bouquetStemMaterial);
-      stem.position.set(x * 0.5, 0.25, z);
-      stem.rotation.z = -x * 1.8;
-      roseBouquet.add(stem);
-      const bloom = new THREE.Mesh(bloomGeometry, bouquetRoseMaterial);
-      bloom.position.set(x, y, z);
-      bloom.scale.set(1, 0.82, 0.7);
-      roseBouquet.add(bloom);
-    }
-    roseBouquet.visible = false;
-    scene.add(roseBouquet);
 
     if (!isSoftwareGl) {
       renderer.compile(scene, camera);
@@ -534,21 +474,10 @@ export function MuseumCanvas({
     const loungeModeForEmote = (em: EmoteType): LoungeMode =>
       isSeatedEmote(em) ? em : 'default';
 
-    type CouplePoseKind =
-      | 'hug'
-      | 'kiss'
-      | 'propose'
-      | 'carry'
-      | 'celebrate'
-      | 'slow_dance'
-      | 'forehead_kiss'
-      | 'heart_hands'
-      | 'give_rose';
     let coupleTransition: {
-      kind: CouplePoseKind;
+      kind: 'hug' | 'kiss' | 'propose' | 'carry' | 'celebrate';
       targetSpacing: number;
     } | null = null;
-    let danceParticleTimer = 0;
     let seatingTransition: 'chat' | 'tea' | 'dinner' | null = null;
 
     let currentReportedLoungeMode: LoungeMode = 'default';
@@ -613,7 +542,7 @@ export function MuseumCanvas({
       propsRef.current.onMovingIntoPlaceChange?.(false);
     };
 
-    const finalizeCouplePose = (kind: CouplePoseKind) => {
+    const finalizeCouplePose = (kind: 'hug' | 'kiss' | 'propose' | 'carry' | 'celebrate') => {
       const { self, partner } = getCouple();
       if (kind === 'carry') {
         iqbal.state.emote = 'carry';
@@ -628,49 +557,30 @@ export function MuseumCanvas({
         afrin.state.yaw = Math.atan2(iqbal.state.x - afrin.state.x, iqbal.state.z - afrin.state.z);
         activeEmoteTimer = 9.0;
         particles.emitHeartBurst(iqbal.state.x, 1.45, iqbal.state.z, 12);
-      } else if (kind === 'heart_hands') {
-        const centerX = (iqbal.state.x + afrin.state.x) / 2;
-        const centerZ = (iqbal.state.z + afrin.state.z) / 2;
-        iqbal.state.x = clampMuseumPosition(centerX - 0.34, centerZ).x;
-        iqbal.state.z = clampMuseumPosition(centerX - 0.34, centerZ).z;
-        afrin.state.x = clampMuseumPosition(centerX + 0.34, centerZ).x;
-        afrin.state.z = clampMuseumPosition(centerX + 0.34, centerZ).z;
-        iqbal.state.yaw = 0;
-        afrin.state.yaw = 0;
-        iqbal.state.emote = 'heart_hands';
-        afrin.state.emote = 'heart_hands';
-        iqbal.state.isMoving = false;
-        afrin.state.isMoving = false;
-        camYaw = 0;
-        camPitch = 0.12;
-        camDist = Math.min(camDist, 3.4);
-        activeEmoteTimer = 12.0;
-        particles.emitHeartBurst(centerX, 2.15, centerZ, 12);
       } else {
         self.state.emote = kind;
         partner.state.emote = kind;
         self.state.yaw = Math.atan2(partner.state.x - self.state.x, partner.state.z - self.state.z);
         partner.state.yaw = Math.atan2(self.state.x - partner.state.x, self.state.z - partner.state.z);
-        activeEmoteTimer =
-          kind === 'slow_dance' ? 18.0 :
-          kind === 'give_rose' ? 12.0 :
-          kind === 'forehead_kiss' || kind === 'kiss' ? 8.0 :
-          kind === 'celebrate' ? 14.0 : 7.5;
+        activeEmoteTimer = kind === 'celebrate' ? 14.0 : kind === 'kiss' ? 8.0 : 7.5;
         particles.emitHeartBurst(
           (iqbal.state.x + afrin.state.x) / 2,
           1.75,
           (iqbal.state.z + afrin.state.z) / 2,
-          kind === 'celebrate' ? 26 : kind === 'kiss' || kind === 'forehead_kiss' ? 22 : 16,
+          kind === 'celebrate' ? 26 : kind === 'kiss' ? 22 : 16,
         );
       }
       propsRef.current.onMovingIntoPlaceChange?.(false);
     };
 
-    const startCouplePoseTransition = (kind: CouplePoseKind, targetSpacing: number) => {
+    const startCouplePoseTransition = (
+      kind: 'hug' | 'kiss' | 'propose' | 'carry' | 'celebrate',
+      targetSpacing: number,
+    ) => {
       const { self, partner } = getCouple();
       if (propsRef.current.isLiveConnected) {
         self.state.emote = kind;
-        activeEmoteTimer = kind === 'carry' ? 18.0 : kind === 'slow_dance' ? 18.0 : 8.0;
+        activeEmoteTimer = kind === 'carry' ? 18.0 : 8.0;
         return;
       }
 
@@ -761,14 +671,6 @@ export function MuseumCanvas({
           startCouplePoseTransition('propose', 1.15);
         } else if (emote === 'carry') {
           startCouplePoseTransition('carry', 0.3);
-        } else if (emote === 'slow_dance') {
-          startCouplePoseTransition('slow_dance', 0.62);
-        } else if (emote === 'forehead_kiss') {
-          startCouplePoseTransition('forehead_kiss', 0.48);
-        } else if (emote === 'heart_hands') {
-          startCouplePoseTransition('heart_hands', 0.72);
-        } else if (emote === 'give_rose') {
-          startCouplePoseTransition('give_rose', 0.72);
         }
       },
       setWalkTogether: () => {
@@ -1164,27 +1066,6 @@ export function MuseumCanvas({
       updateAvatarRig(afrin, delta, elapsed);
       updateToyLighting();
       museum.updateDust(elapsed, delta);
-      const coupleX = (iqbal.state.x + afrin.state.x) / 2;
-      const coupleZ = (iqbal.state.z + afrin.state.z) / 2;
-      const dancing = iqbal.state.emote === 'slow_dance' || afrin.state.emote === 'slow_dance';
-      if (dancing) {
-        danceParticleTimer += delta;
-        if (danceParticleTimer >= 0.62) {
-          danceParticleTimer = 0;
-          particles.emitDanceBurst(coupleX, 1.65, coupleZ, 8);
-        }
-      } else {
-        danceParticleTimer = 0;
-      }
-      sharedHeart.visible =
-        iqbal.state.emote === 'heart_hands' || afrin.state.emote === 'heart_hands';
-      sharedHeart.position.set(coupleX, 2.15 + Math.sin(elapsed * 2.2) * 0.045, coupleZ);
-      sharedHeart.rotation.y = Math.sin(elapsed * 0.8) * 0.08;
-      sharedHeart.scale.setScalar(1 + Math.sin(elapsed * 2.2) * 0.06);
-      roseBouquet.visible =
-        iqbal.state.emote === 'give_rose' || afrin.state.emote === 'give_rose';
-      roseBouquet.position.set(coupleX, 0.96 + Math.sin(elapsed * 2.5) * 0.025, coupleZ + 0.22);
-      roseBouquet.rotation.set(-0.15, Math.sin(elapsed * 1.4) * 0.12, -0.18);
       particles.update(delta, elapsed);
 
       screenRedrawAcc += delta;
@@ -1256,15 +1137,6 @@ export function MuseumCanvas({
 
       particles.dispose();
       disposeAvatars();
-      scene.remove(sharedHeart, roseBouquet);
-      sharedHeartGeometry.dispose();
-      sharedHeartMaterial.dispose();
-      stemGeometry.dispose();
-      bloomGeometry.dispose();
-      bouquetWrap.geometry.dispose();
-      bouquetStemMaterial.dispose();
-      bouquetRoseMaterial.dispose();
-      bouquetWrapMaterial.dispose();
       museum.dispose();
       envTex.dispose();
       renderer.dispose();

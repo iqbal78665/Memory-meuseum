@@ -991,7 +991,7 @@ export default function App() {
           className={`fixed left-[max(0.75rem,env(safe-area-inset-left))] z-20 sm:left-6 transition-all ${
             dockCollapsed
               ? 'bottom-[calc(env(safe-area-inset-bottom)+5.25rem)]'
-              : 'bottom-[calc(env(safe-area-inset-bottom)+11rem)] sm:bottom-36'
+              : 'bottom-[calc(env(safe-area-inset-bottom)+9.5rem)] sm:bottom-36'
           }`}
         >
           <VirtualJoystick vecRef={joystickVecRef} />
@@ -1004,7 +1004,7 @@ export default function App() {
           className={`fixed z-20 right-[max(0.75rem,env(safe-area-inset-right))] sm:right-auto sm:left-1/2 sm:-translate-x-1/2 transition-all ${
             dockCollapsed
               ? 'bottom-[calc(env(safe-area-inset-bottom)+5.75rem)]'
-              : 'bottom-[calc(env(safe-area-inset-bottom)+11.5rem)] sm:bottom-36'
+              : 'bottom-[calc(env(safe-area-inset-bottom)+10rem)] sm:bottom-36'
           }`}
         >
           <button
@@ -1108,7 +1108,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleEmote('carry')}
-                  className="inline-flex h-11 min-h-[44px] shrink-0 snap-start items-center gap-1.5 rounded-full border border-[#1c1917]/10 bg-white px-3.5 text-xs font-semibold text-[#1c1917] transition-colors hover:bg-[#fdf2f4] hover:border-[#9f2b47]/40 cursor-pointer whitespace-nowrap"
+                  className="inline-flex h-11 sm:h-10 shrink-0 snap-start items-center gap-1.5 rounded-full border border-[#1c1917]/10 bg-white px-3.5 text-xs font-semibold text-[#1c1917] transition-colors hover:bg-[#fdf2f4] hover:border-[#9f2b47]/40 cursor-pointer whitespace-nowrap"
                 >
                   <Sparkles className="h-3.5 w-3.5 text-[#9f2b47]" />
                   <span>{t.dock.carry}</span>
@@ -1117,7 +1117,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleEmote('hug')}
-                  className="inline-flex h-11 min-h-[44px] shrink-0 snap-start items-center gap-1.5 rounded-full border border-[#1c1917]/10 bg-white px-3.5 text-xs font-semibold text-[#1c1917] transition-colors hover:bg-[#fdf2f4] hover:border-[#9f2b47]/40 cursor-pointer whitespace-nowrap"
+                  className="inline-flex h-11 sm:h-10 shrink-0 snap-start items-center gap-1.5 rounded-full border border-[#1c1917]/10 bg-white px-3.5 text-xs font-semibold text-[#1c1917] transition-colors hover:bg-[#fdf2f4] hover:border-[#9f2b47]/40 cursor-pointer whitespace-nowrap"
                 >
                   <Heart className="h-3.5 w-3.5 text-[#9f2b47]" />
                   <span>{t.dock.hug}</span>
@@ -1126,47 +1126,15 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleEmote('kiss')}
-                  className="inline-flex h-11 min-h-[44px] shrink-0 snap-start items-center gap-1.5 rounded-full border border-[#9f2b47]/25 bg-[#fdf2f4] px-3.5 text-xs font-semibold text-[#9f2b47] transition-colors hover:bg-[#fbe5ea] hover:border-[#9f2b47]/45 cursor-pointer whitespace-nowrap"
+                  className="inline-flex h-11 sm:h-10 shrink-0 snap-start items-center gap-1.5 rounded-full border border-[#9f2b47]/25 bg-[#fdf2f4] px-3.5 text-xs font-semibold text-[#9f2b47] transition-colors hover:bg-[#fbe5ea] hover:border-[#9f2b47]/45 cursor-pointer whitespace-nowrap"
                 >
                   <span>{t.dock.kiss}</span>
                 </button>
 
                 <button
                   type="button"
-                  onClick={() => handleEmote('slow_dance')}
-                  className="inline-flex h-11 min-h-[44px] shrink-0 snap-start items-center gap-1.5 rounded-full border border-[#c5a059]/40 bg-[#fcf7ed] px-3.5 text-xs font-semibold text-[#6b4d18] transition-colors hover:bg-[#f7edd8] cursor-pointer whitespace-nowrap"
-                >
-                  <span>{t.dock.slowDance}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleEmote('forehead_kiss')}
-                  className="inline-flex h-11 min-h-[44px] shrink-0 snap-start items-center gap-1.5 rounded-full border border-[#e7a5b3]/45 bg-[#fff3f5] px-3.5 text-xs font-semibold text-[#9f2b47] transition-colors hover:bg-[#fbe5ea] cursor-pointer whitespace-nowrap"
-                >
-                  <span>{t.dock.foreheadKiss}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleEmote('heart_hands')}
-                  className="inline-flex h-11 min-h-[44px] shrink-0 snap-start items-center gap-1.5 rounded-full border border-[#d6b3db]/45 bg-[#fbf4fc] px-3.5 text-xs font-semibold text-[#704879] transition-colors hover:bg-[#f4e8f6] cursor-pointer whitespace-nowrap"
-                >
-                  <span>{t.dock.heartHands}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleEmote('give_rose')}
-                  className="inline-flex h-11 min-h-[44px] shrink-0 snap-start items-center gap-1.5 rounded-full border border-[#d9899a]/45 bg-[#fff2f3] px-3.5 text-xs font-semibold text-[#9f2b47] transition-colors hover:bg-[#fbe5ea] cursor-pointer whitespace-nowrap"
-                >
-                  <span>{t.dock.giveRose}</span>
-                </button>
-
-                <button
-                  type="button"
                   onClick={() => handleEmote('propose')}
-                  className="inline-flex h-11 min-h-[44px] shrink-0 snap-start items-center gap-1.5 rounded-full border border-[#c5a059]/45 bg-[#fcf7ed] px-3.5 text-xs font-semibold text-[#1c1917] transition-colors hover:bg-[#f7edd8] cursor-pointer whitespace-nowrap"
+                  className="inline-flex h-11 sm:h-10 shrink-0 snap-start items-center gap-1.5 rounded-full border border-[#c5a059]/45 bg-[#fcf7ed] px-3.5 text-xs font-semibold text-[#1c1917] transition-colors hover:bg-[#f7edd8] cursor-pointer whitespace-nowrap"
                 >
                   <Gem className="h-3.5 w-3.5 text-[#b58939]" />
                   <span>{t.dock.propose}</span>
