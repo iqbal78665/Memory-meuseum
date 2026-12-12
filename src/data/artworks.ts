@@ -195,7 +195,7 @@ export interface SavedPhotoOverride {
   aspect?: 'landscape' | 'portrait';
 }
 
-const DB_NAME = 'our_museum_photos_db';
+const DB_NAME = 'our_museum_photos_db_v2';
 const STORE_NAME = 'photo_overrides';
 
 function openPhotoDb(): Promise<IDBDatabase> {

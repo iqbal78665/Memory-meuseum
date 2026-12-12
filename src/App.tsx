@@ -31,6 +31,8 @@ import {
 import {
   DEFAULT_MUSEUM_CONFIG,
   clearLocalMuseumConfig,
+  isLegacyFrameCaption,
+  isLegacyFrameTitle,
   loadLocalMuseumConfig,
   normalizeMuseumConfig,
   type MuseumConfig,
@@ -325,8 +327,20 @@ export default function App() {
           const imageData = storedPhoto
             ? await blobToDataUrl(storedPhoto.blob)
             : legacyPhoto?.dataUrl || null;
-          const title = legacyPhoto?.title || configPhoto?.title || item.title;
-          const caption = legacyPhoto?.caption || configPhoto?.caption || item.caption;
+          const legacyTitle = legacyPhoto?.title;
+          const legacyCaption = legacyPhoto?.caption;
+          const title =
+            legacyTitle && !isLegacyFrameTitle(legacyTitle)
+              ? legacyTitle
+              : configPhoto?.title && !isLegacyFrameTitle(configPhoto.title)
+                ? configPhoto.title
+                : item.title;
+          const caption =
+            legacyCaption && !isLegacyFrameCaption(legacyCaption)
+              ? legacyCaption
+              : configPhoto?.caption && !isLegacyFrameCaption(configPhoto.caption)
+                ? configPhoto.caption
+                : item.caption;
           const aspect = storedPhoto
             ? legacyPhoto?.aspect || configPhoto?.aspect || item.aspect
             : legacyPhoto?.aspect || configPhoto?.aspect || item.aspect;

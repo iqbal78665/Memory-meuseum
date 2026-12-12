@@ -306,10 +306,12 @@ export function normalizeMuseumConfig(raw?: Partial<MuseumConfig> | null): Museu
   };
 }
 
-const CONFIG_STORAGE_KEY = 'our_museum_custom_config_v2';
+const CONFIG_STORAGE_KEY = 'our_museum_custom_config_v3';
 
 export function loadLocalMuseumConfig(): Partial<MuseumConfig> | null {
   try {
+    localStorage.removeItem('our_museum_custom_config_v1');
+    localStorage.removeItem('our_museum_custom_config_v2');
     const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
     if (!raw) return null;
     return JSON.parse(raw) as Partial<MuseumConfig>;

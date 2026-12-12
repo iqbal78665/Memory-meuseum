@@ -1,6 +1,6 @@
 import type { MuseumConfig } from '../config/museumConfig';
 
-const DB_NAME = 'our_museum_storage_db';
+const DB_NAME = 'our_museum_storage_db_v2';
 const STORE_NAME = 'records';
 const DB_VERSION = 1;
 const MAX_IMAGE_WIDTH = 1400;

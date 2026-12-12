@@ -178,6 +178,19 @@ export function normalizeMuseumConfig(raw?: Partial<MuseumConfig> | null): Museu
     typeof rawCard?.accentColor === 'string' && /^#[0-9a-f]{6}$/i.test(rawCard.accentColor.trim())
       ? rawCard.accentColor.trim()
       : DEFAULT_MUSEUM_CONFIG.cardStyle.accentColor;
+  const photos = raw?.photos && raw.photos.length > 0
+    ? raw.photos.map((photo, index) => {
+        const defaultPhoto = DEFAULT_MUSEUM_CONFIG.photos[index];
+        if (!defaultPhoto) return photo;
+        return {
+          ...defaultPhoto,
+          ...photo,
+          title: isLegacyFrameTitle(photo.title) ? defaultPhoto.title : photo.title,
+          caption: isLegacyFrameCaption(photo.caption) ? defaultPhoto.caption : photo.caption,
+          aspect: photo.aspect || defaultPhoto.aspect,
+        };
+      })
+    : DEFAULT_MUSEUM_CONFIG.photos;
 
   return {
     ...DEFAULT_MUSEUM_CONFIG,
@@ -199,15 +212,52 @@ export function normalizeMuseumConfig(raw?: Partial<MuseumConfig> | null): Museu
     plaqueFontStyle,
     plaqueTextColor,
     plaqueBgMode,
-    photos:
-      raw?.photos && raw.photos.length > 0 ? raw.photos : DEFAULT_MUSEUM_CONFIG.photos,
+    photos,
   };
 }
 
-const CONFIG_STORAGE_KEY = 'our_museum_custom_config_v2';
+export function isLegacyFrameTitle(title?: string): boolean {
+  if (!title) return false;
+  return LEGACY_FRAME_TITLES.has(title.trim());
+}
+
+export function isLegacyFrameCaption(caption?: string): boolean {
+  if (!caption) return false;
+  return LEGACY_FRAME_CAPTIONS.has(caption.trim());
+}
+
+const LEGACY_FRAME_TITLES = new Set([
+  'Where Our Story Began',
+  'Your Warmest Smile',
+  'Side by Side',
+  'Little Laughs Together',
+  'Golden Hour With You',
+  'Under Evening Lights',
+  'Peace in Your Presence',
+  'My Favorite Adventure',
+  'All Our Tomorrows',
+  'Forever With You',
+]);
+
+const LEGACY_FRAME_CAPTIONS = new Set([
+  'The moment an ordinary day turned into my favorite memory with you.',
+  'One look at you still makes the rest of the room fade away.',
+  'Walking with you makes every quiet street feel like magic.',
+  'My favorite sound in the entire world will always be your laugh.',
+  'No sunset has ever glowed half as softly as you do beside me.',
+  'Every wish I have ever sent into the night has carried your name.',
+  'Even silence feels effortless when your hand is in mine.',
+  'Anywhere in the world feels like home as long as you are there.',
+  'Every memory behind us is just the preface to our forever.',
+  'No matter how many galleries we fill, you will always be my greatest masterpiece.',
+]);
+
+const CONFIG_STORAGE_KEY = 'our_museum_custom_config_v3';
 
 export function loadLocalMuseumConfig(): Partial<MuseumConfig> | null {
   try {
+    localStorage.removeItem('our_museum_custom_config_v1');
+    localStorage.removeItem('our_museum_custom_config_v2');
     const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
     if (!raw) return null;
     return JSON.parse(raw) as Partial<MuseumConfig>;
