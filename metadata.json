@@ -1,0 +1,6 @@
+{
+  "name": "Our Museum — For Afrin, By Sheikh Iqbal",
+  "description": "A romantic 3D virtual art gallery and interactive proposal experience crafted for Afrin by Sheikh Iqbal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
