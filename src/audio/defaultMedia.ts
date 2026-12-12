@@ -7,7 +7,7 @@ const publicAudioModules = import.meta.glob<string>(
   { eager: true, query: '?url', import: 'default' },
 );
 const bundledAudioModules = import.meta.glob<string>(
-  '/src/assets/audio/*.{mp3,wav,m4a,ogg,MP3,WAV,M4A,OGG}',
+  '/src/assets/**/*.{mp3,wav,m4a,ogg,mpeg,mpg,MP3,WAV,M4A,OGG,MPEG,MPG}',
   { eager: true, query: '?url', import: 'default' },
 );
 
