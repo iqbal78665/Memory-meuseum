@@ -249,7 +249,7 @@ export function normalizeMuseumConfig(raw?: Partial<MuseumConfig> | null): Museu
   const boyName = raw?.boyName ?? raw?.senderName ?? DEFAULT_MUSEUM_CONFIG.boyName;
   const girlName = raw?.girlName ?? raw?.recipientName ?? DEFAULT_MUSEUM_CONFIG.girlName;
   const rawVol = typeof raw?.musicVolume === 'number' ? raw.musicVolume : DEFAULT_MUSEUM_CONFIG.musicVolume;
-  const musicVolume = Math.min(1, Math.max(0, Number.isFinite(rawVol) ? rawVol : 0.4));
+  const musicVolume = Math.min(1, Math.max(0, Number.isFinite(rawVol) ? rawVol : 0.55));
   const theme: MuseumTheme =
     raw?.theme === 'midnight' || raw?.theme === 'sunset' || raw?.theme === 'sunlit'
       ? raw.theme

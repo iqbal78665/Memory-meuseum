@@ -99,7 +99,7 @@ export default function App() {
   });
   const [walkTogether, setWalkTogether] = useState(true);
   const [guidedTourActive, setGuidedTourActive] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
   const [dockCollapsed, setDockCollapsed] = useState(false);
   const [musicTrackName, setMusicTrackName] = useState<string | null>(null);
   const [musicSourceKind, setMusicSourceKind] = useState<'custom' | 'public' | 'default'>('default');
@@ -256,6 +256,29 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const unlockOnFirstGesture = () => {
+      if (!audioStartedRef.current) {
+        audioStartedRef.current = true;
+        romanticAudio.setVolume(config.musicVolume);
+        romanticAudio.unlockAndFadeIn(1.5);
+        setIsMuted(false);
+      }
+      window.removeEventListener('pointerdown', unlockOnFirstGesture);
+      window.removeEventListener('touchstart', unlockOnFirstGesture);
+      window.removeEventListener('click', unlockOnFirstGesture);
+    };
+
+    window.addEventListener('pointerdown', unlockOnFirstGesture);
+    window.addEventListener('touchstart', unlockOnFirstGesture);
+    window.addEventListener('click', unlockOnFirstGesture);
+    return () => {
+      window.removeEventListener('pointerdown', unlockOnFirstGesture);
+      window.removeEventListener('touchstart', unlockOnFirstGesture);
+      window.removeEventListener('click', unlockOnFirstGesture);
+    };
+  }, [config.musicVolume]);
+
+  useEffect(() => {
     romanticAudio.setVolume(config.musicVolume);
   }, [config.musicVolume]);
 
@@ -357,14 +380,14 @@ export default function App() {
           romanticAudio.setTrackSource({ blob: savedMusic.blob });
         } else if (hasPublicMusic) {
           setMusicSourceKind('public');
-          setMusicTrackName('bg-song.mp3');
+          setMusicTrackName(DEFAULT_PUBLIC_MUSIC_PATH.split('/').pop() || 'custom-voice');
           setMusicFileSize(null);
           romanticAudio.setTrackSource({ url: DEFAULT_PUBLIC_MUSIC_PATH });
         } else {
-          setMusicSourceKind('default');
-          setMusicTrackName(null);
+          setMusicSourceKind('public');
+          setMusicTrackName(DEFAULT_PUBLIC_MUSIC_PATH.split('/').pop() || 'custom-voice');
           setMusicFileSize(null);
-          romanticAudio.setTrackSource(null);
+          romanticAudio.setTrackSource({ url: DEFAULT_PUBLIC_MUSIC_PATH });
         }
       } catch (error) {
         if (active) {
@@ -482,17 +505,10 @@ export default function App() {
 
   const handleRemoveMusic = async () => {
     await clearSavedCustomMusic();
-    if (await probeAudioExists(DEFAULT_PUBLIC_MUSIC_PATH)) {
-      setMusicSourceKind('public');
-      setMusicTrackName(DEFAULT_PUBLIC_MUSIC_PATH.split('/').pop() || 'background-audio');
-      setMusicFileSize(null);
-      romanticAudio.setTrackSource({ url: DEFAULT_PUBLIC_MUSIC_PATH });
-    } else {
-      setMusicSourceKind('default');
-      setMusicTrackName(null);
-      setMusicFileSize(null);
-      romanticAudio.setTrackSource(null);
-    }
+    setMusicSourceKind('public');
+    setMusicTrackName(DEFAULT_PUBLIC_MUSIC_PATH.split('/').pop() || 'custom-voice');
+    setMusicFileSize(null);
+    romanticAudio.setTrackSource({ url: DEFAULT_PUBLIC_MUSIC_PATH });
   };
 
   const handleToggleMusicPreview = () => {
@@ -763,18 +779,10 @@ export default function App() {
     setConfig(DEFAULT_MUSEUM_CONFIG);
     setArtworks(DEFAULT_ARTWORKS);
     setStorageError(null);
-    const hasPublicMusic = await probeAudioExists(DEFAULT_PUBLIC_MUSIC_PATH);
-    if (hasPublicMusic) {
-      setMusicSourceKind('public');
-      setMusicTrackName('bg-song.mp3');
-      setMusicFileSize(null);
-      romanticAudio.setTrackSource({ url: DEFAULT_PUBLIC_MUSIC_PATH });
-    } else {
-      setMusicSourceKind('default');
-      setMusicTrackName(null);
-      setMusicFileSize(null);
-      romanticAudio.setTrackSource(null);
-    }
+    setMusicSourceKind('public');
+    setMusicTrackName(DEFAULT_PUBLIC_MUSIC_PATH.split('/').pop() || 'custom-voice');
+    setMusicFileSize(null);
+    romanticAudio.setTrackSource({ url: DEFAULT_PUBLIC_MUSIC_PATH });
   };
 
   if (!isHydrated) {

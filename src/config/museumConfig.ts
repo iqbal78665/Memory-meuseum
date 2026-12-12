@@ -42,7 +42,7 @@ export const DEFAULT_MUSEUM_CONFIG: MuseumConfig = {
   welcomeTitle: 'Our Museum — For Afrin ❤️',
   dedicationMessage: 'Every moment with you is my favorite work of art.',
   proposalQuestion: 'Will you be mine forever? 🥺❤️',
-  musicVolume: 0.4,
+  musicVolume: 0.55,
   theme: 'midnight',
   language: 'en',
   cardStyle: {
@@ -57,71 +57,71 @@ export const DEFAULT_MUSEUM_CONFIG: MuseumConfig = {
     {
       id: 'art-1',
       file: '/photos/1.jpg',
-      title: 'Where Our Story Began',
-      caption: 'The moment an ordinary day turned into my favorite memory with you.',
+      title: 'i love you my puchki',
+      caption: 'Aam sa din tha woh, par jab se tum mili ho Afrin, har lamha meri pasandida yaad ban gaya.',
       aspect: 'landscape',
     },
     {
       id: 'art-2',
       file: '/photos/2.jpg',
-      title: 'Your Warmest Smile',
-      caption: 'One look at you still makes the rest of the room fade away.',
+      title: 'i love you my cutiepie',
+      caption:'Aam sa din tha woh, par jab se tum mili ho Afrin, har lamha meri pasandida yaad ban gaya.',
       aspect: 'landscape',
     },
     {
       id: 'art-3',
       file: '/photos/3.jpg',
-      title: 'Side by Side',
-      caption: 'Walking with you makes every quiet street feel like magic.',
+      title: 'i love you my sweethert',
+      caption: 'Aam sa din tha woh, par jab se tum mili ho Afrin, har lamha meri pasandida yaad ban gaya.',
       aspect: 'portrait',
     },
     {
       id: 'art-4',
       file: '/photos/4.jpg',
-      title: 'Little Laughs Together',
-      caption: 'My favorite sound in the entire world will always be your laugh.',
+      title: 'i love you my baby ka hone vali mummy',
+      caption: 'Aam sa din tha woh, par jab se tum mili ho Afrin, har lamha meri pasandida yaad ban gaya.',
       aspect: 'portrait',
     },
     {
       id: 'art-5',
       file: '/photos/5.jpg',
-      title: 'Golden Hour With You',
-      caption: 'No sunset has ever glowed half as softly as you do beside me.',
+      title: 'i love you my golden hour',
+      caption: 'Aam sa din tha woh, par jab se tum mili ho Afrin, har lamha meri pasandida yaad ban gaya.',
       aspect: 'landscape',
     },
     {
       id: 'art-6',
       file: '/photos/6.jpg',
-      title: 'Under Evening Lights',
-      caption: 'Every wish I have ever sent into the night has carried your name.',
+      title: 'i love you my evening star',
+      caption: 'Aam sa din tha woh, par jab se tum mili ho Afrin, har lamha meri pasandida yaad ban gaya.',
       aspect: 'landscape',
     },
     {
       id: 'art-7',
       file: '/photos/7.jpg',
-      title: 'Peace in Your Presence',
-      caption: 'Even silence feels effortless when your hand is in mine.',
+      title: 'i love you my jaanu',
+      caption: 'Kisi ne kaha tha mohabbat ek ittefaq hai, par jab se tum mili ho Afrin, har duaa qubool si lagti hai.',
       aspect: 'portrait',
     },
     {
       id: 'art-8',
       file: '/photos/8.jpg',
-      title: 'My Favorite Adventure',
-      caption: 'Anywhere in the world feels like home as long as you are there.',
+      title: 'i love you kuchi puchi',
+      caption: 'Aam sa din tha woh, par jab se tum mili ho Afrin, har lamha meri pasandida yaad ban gaya.',
       aspect: 'portrait',
     },
     {
       id: 'art-9',
       file: '/photos/9.jpg',
-      title: 'All Our Tomorrows',
-      caption: 'Every memory behind us is just the preface to our forever.',
+      title: 'i love you unlimited',
+      caption: 'Aasman ke chaand ko bhi guroor tha apni chaandni par, jab tak usne teri ek muskurahat nahi dekhi thi Afrin.',
       aspect: 'landscape',
     },
     {
       id: 'art-10',
       file: '/photos/10.jpg',
-      title: 'Forever With You',
-      caption: 'No matter how many galleries we fill, you will always be my greatest masterpiece.',
+      title: 'i love you my forever',
+      caption: 'Kisi ne kaha tha mohabbat ek ittefaq hai, par jab se tum mili ho Afrin, har duaa qubool si lagti hai.',
       aspect: 'landscape',
     },
   ],
@@ -142,7 +142,7 @@ export function normalizeMuseumConfig(raw?: Partial<MuseumConfig> | null): Museu
         : rawDedication;
 
   const rawVol = typeof raw?.musicVolume === 'number' ? raw.musicVolume : DEFAULT_MUSEUM_CONFIG.musicVolume;
-  const musicVolume = Math.min(1, Math.max(0, Number.isFinite(rawVol) ? rawVol : 0.4));
+  const musicVolume = Math.min(1, Math.max(0, Number.isFinite(rawVol) ? rawVol : 0.55));
   const theme: MuseumTheme =
     raw?.theme === 'midnight' || raw?.theme === 'sunset' || raw?.theme === 'sunlit'
       ? raw.theme

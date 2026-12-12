@@ -26,10 +26,10 @@ class RomanticAudioEngine {
   private customSrc: string | null = null;
   private ownedBlobUrl: string | null = null;
 
-  private isMuted = true;
+  private isMuted = false;
   private isAmbientRunning = false;
   private hasStartedOnce = false;
-  private volume = 0.4;
+  private volume = 0.55;
   private loopTimer: number | null = null;
   private pauseTimer: number | null = null;
   private fadeTimer: number | null = null;
@@ -331,7 +331,7 @@ class RomanticAudioEngine {
   }
 
   setVolume(vol: number): void {
-    const clamped = Math.min(1, Math.max(0, Number.isFinite(vol) ? vol : 0.4));
+    const clamped = Math.min(1, Math.max(0, Number.isFinite(vol) ? vol : 0.55));
     this.volume = clamped;
     if (!this.isMuted) {
       if (this.customSrc) {

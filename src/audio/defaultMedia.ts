@@ -25,4 +25,12 @@ const audioCandidates = [
   left.path.localeCompare(right.path, undefined, { numeric: true, sensitivity: 'base' }),
 );
 
-export const DEFAULT_BACKGROUND_TRACK_URL = audioCandidates[0]?.url ?? null;
+const CUSTOM_VOICE_PATH =
+  '/src/assets/images/voice/WhatsApp Audio 2026-12-12 at 12.51.12.mpeg';
+export const customVoiceUrl =
+  bundledAudioModules[CUSTOM_VOICE_PATH] ??
+  audioCandidates.find((candidate) => candidate.path === CUSTOM_VOICE_PATH)?.url ??
+  null;
+
+export const defaultAudioUrl = customVoiceUrl ?? audioCandidates[0]?.url ?? null;
+export const DEFAULT_BACKGROUND_TRACK_URL = defaultAudioUrl;
